@@ -36,12 +36,12 @@ From the Splunk Enterprise home page, open the **Search & Reporting** app.
 ### Step 2: Set up the search
 Type `index=main` in the search bar (1), open the time picker (2) and choose **All time** (3) so the whole dataset is searched.
 
-![Search page and time range](1000148971.png)
+![Search page and time range](step-02.png)
 
 ### Step 3: See which data is available
 Running `index=main` returns 18,744 events. Clicking the `sourcetype` field shows two values: `web_traffic` and `firewall_logs`.
 
-![Sourcetypes in index=main](1000148973.png)
+![Sourcetypes in index=main](stem-03.png)
 
 ### Step 4: Understand the interface
 `index=main sourcetype=web_traffic` returns 17,172 events. The numbers mark the main parts of the screen: (1) search bar, (2) time range and search button, (3) timeline, (4) selected fields, (5) interesting fields, (6) event details with every field of one event.
