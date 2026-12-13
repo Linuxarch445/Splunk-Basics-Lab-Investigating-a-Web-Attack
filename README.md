@@ -31,7 +31,7 @@ A hands-on walkthrough of the **Splunk Basics** lab. I use Splunk Enterprise to 
 ### Step 1: Open Search & Reporting
 From the Splunk Enterprise home page, open the **Search & Reporting** app.
 
-![Splunk apps list](1000148974.png)
+![Splunk apps list](step-01.png)
 
 ### Step 2: Set up the search
 Type `index=main` in the search bar (1), open the time picker (2) and choose **All time** (3) so the whole dataset is searched.
