@@ -41,12 +41,12 @@ Type `index=main` in the search bar (1), open the time picker (2) and choose **A
 ### Step 3: See which data is available
 Running `index=main` returns 18,744 events. Clicking the `sourcetype` field shows two values: `web_traffic` and `firewall_logs`.
 
-![Sourcetypes in index=main](stem-03.png)
+![Sourcetypes in index=main](step-03.png)
 
 ### Step 4: Understand the interface
 `index=main sourcetype=web_traffic` returns 17,172 events. The numbers mark the main parts of the screen: (1) search bar, (2) time range and search button, (3) timeline, (4) selected fields, (5) interesting fields, (6) event details with every field of one event.
 
-![Events view with annotations](1000148975.png)
+![Events view with annotations](step-04.png)
 
 ---
 
@@ -55,28 +55,28 @@ Running `index=main` returns 18,744 events. Clicking the `sourcetype` field show
 ### Step 5: Traffic over time
 `index=main sourcetype=web_traffic | timechart span=1d count` draws traffic per day. Most days look normal, but five consecutive days stand out.
 
-![Timechart visualization](1000148976.png)
+![Timechart visualization](step-05.png)
 
 ### Step 6: Confirm the spike with numbers
 Sorting the daily counts shows the same story. Normal days sit around 500, while the busiest days reach 2,012, 1,755, 1,637 and 1,617 events.
 
 `... | timechart span=1d count | sort by count | reverse`
 
-![Daily counts sorted, highest first](1000148977.png)
+![Daily counts sorted, highest first](step-06.png)
 
 `... | timechart span=1d count | sort by count`
 
-![Daily counts sorted, lowest first](1000148978.png)
+![Daily counts sorted, lowest first](step-07.png)
 
 ### Step 7: Look at the most requested paths
 The `path` field has 23 values. Normal pages such as `/index.html`, `/blog` and `/shop` dominate, but some odd entries appear: `/item.php?id=1 AND SLEEP(5)--` and `/download?file=../../etc/passwd`.
 
-![Top values of path](1000148979.png)
+![Top values of path](step-08.png)
 
 ### Step 8: Look at the user agents
 The `user_agent` field has 11 values. Three are real browsers (iPhone Safari, Chrome on Windows, Safari on Mac). The rest are tools: `Wget`, `zgrab`, `curl`, `Go-http-client`, `python-requests`, and two attack tools, **`Havij`** (Automated SQL Injection) and **`sqlmap`**.
 
-![Top values of user_agent](1000148980.png)
+![Top values of user_agent](step-09.png)
 
 ---
 
@@ -89,7 +89,7 @@ Removing every browser user agent leaves 7,876 events:
 
 Clicking `client_ip` shows **1 value for 100% of these events**, so one IP is behind all of them.
 
-![Non-browser traffic and client_ip](1000148981.png)
+![Non-browser traffic and client_ip](step-10.png)
 
 ### Step 10: Compare IPs
 Across all web traffic, one `client_ip` has **7,876 events (45.865%)**. Every other IP has only 2 to 3 events.
