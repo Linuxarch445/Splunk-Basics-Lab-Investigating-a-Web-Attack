@@ -94,12 +94,12 @@ Clicking `client_ip` shows **1 value for 100% of these events**, so one IP is be
 ### Step 10: Compare IPs
 Across all web traffic, one `client_ip` has **7,876 events (45.865%)**. Every other IP has only 2 to 3 events.
 
-![Top client_ip values](1000148982.png)
+![Top client_ip values](step-11.png)
 
 ### Step 11: Confirm with stats
 `... | stats count by client_ip | sort -count | head 5` returns a single row with a count of **7,876**.
 
-![stats count by client_ip](1000148983.png)
+![stats count by client_ip](step-12.png)
 
 ---
 
@@ -112,7 +112,7 @@ Probing for secrets and config files, mostly blocked (401, 403, 404). 1,444 even
 sourcetype=web_traffic client_ip="ATTACKER_IP" AND path IN ("/.env", "/*phpinfo*", "/.git*") | table _time, path, user_agent, status
 ```
 
-![Sensitive file probing](1000148984.png)
+![Sensitive file probing](step-13.png)
 
 ### Step 13: SQL injection
 `sqlmap` and `Havij` requests with time-based payloads (`AND SLEEP(5)--`). 1,960 events. Some return 500 or 504 errors, which shows the payloads reached the database layer.
@@ -121,7 +121,7 @@ sourcetype=web_traffic client_ip="ATTACKER_IP" AND path IN ("/.env", "/*phpinfo*
 sourcetype=web_traffic client_ip="ATTACKER_IP" AND user_agent IN ("*sqlmap*", "*Havij*") | table _time, path, status
 ```
 
-![SQL injection attempts](1000148986.png)
+![SQL injection attempts](step-14.png)
 
 ### Step 14: Path traversal and open redirect
 1,291 events using `../../` in paths and `redirect=` parameters (for example `/download?file=../../etc/passwd` and `/?redirect=http://evil.site`).
@@ -130,7 +130,7 @@ sourcetype=web_traffic client_ip="ATTACKER_IP" AND user_agent IN ("*sqlmap*", "*
 sourcetype=web_traffic client_ip="ATTACKER_IP" AND path="*..*" OR path="*redirect*"
 ```
 
-![Path traversal and redirect events](1000148987.png)
+![Path traversal and redirect events](step-15.png)
 
 Grouping by path shows the redirect payload was used 633 times:
 
@@ -138,7 +138,7 @@ Grouping by path shows the redirect payload was used 633 times:
 sourcetype=web_traffic client_ip="ATTACKER_IP" AND path="*..\/..\/*" OR path="*redirect*" | stats count by path
 ```
 
-![Count by path](1000148985.png)
+![Count by path](step-16.png)
 
 ### Step 15: Web shell and malware
 Requests to `/shell.php?cmd=` run by a user agent named *Webshell Runner*, with commands like `whoami` and `chmod +x bunnylock.bin`, followed by a request for `bunnylock.bin` itself. 1,092 events.
@@ -147,7 +147,7 @@ Requests to `/shell.php?cmd=` run by a user agent named *Webshell Runner*, with 
 sourcetype=web_traffic client_ip="ATTACKER_IP" AND path IN ("*bunnylock.bin*", "*shell.php?cmd=*") | table _time, path, user_agent, status
 ```
 
-![Web shell and bunnylock.bin](1000148988.png)
+![Web shell and bunnylock.bin](step-17.png)
 
 ### Step 16: Download of backup and log archives
 The attacker repeatedly requests `/logs.tar.gz` using several different tools. 347 events.
@@ -156,7 +156,7 @@ The attacker repeatedly requests `/logs.tar.gz` using several different tools. 3
 sourcetype=web_traffic client_ip="ATTACKER_IP" AND path IN ("*backup.zip*", "*logs.tar.gz*") | table _time path, user_agent
 ```
 
-![Archive download attempts](1000148990.png)
+![Archive download attempts](step-18.png)
 
 ---
 
@@ -169,7 +169,7 @@ The internal host `10.10.1.5` made 285 allowed TCP connections to the attacker's
 sourcetype=firewall_logs src_ip="10.10.1.5" AND dest_ip="ATTACKER_IP" AND action="ALLOWED" | table _time, action, protocol, src_ip, dest_ip, dest_port, reason
 ```
 
-![Firewall C2 connections](1000148991.png)
+![Firewall C2 connections](step-19.png)
 
 ### Step 18: How much data left the network
 Adding up `bytes_transferred` for the same allowed connections measures the data volume sent out (the number is redacted in the screenshot).
@@ -178,7 +178,7 @@ Adding up `bytes_transferred` for the same allowed connections measures the data
 sourcetype=firewall_logs src_ip="10.10.1.5" AND dest_ip="ATTACKER_IP" AND action="ALLOWED" | stats sum(bytes_transferred) by src_ip
 ```
 
-![Total bytes transferred](1000148989.png)
+![Total bytes transferred](step-20.png)
 
 ---
 
